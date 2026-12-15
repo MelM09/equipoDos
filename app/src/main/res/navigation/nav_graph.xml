@@ -33,5 +33,33 @@
         android:id="@+id/homeFragment"
         android:name="com.example.dogappv20.navigation.HomeFragment"
         android:label="Administrador de Citas"
-        tools:layout="@layout/preview_home" />
+        tools:layout="@layout/preview_home">
+        <action
+            android:id="@+id/action_home_to_nueva"
+            app:destination="@id/nuevaCitaFragment" />
+        <action
+            android:id="@+id/action_home_to_detalle"
+            app:destination="@id/detalleCitaFragment" />
+    </fragment>
+
+    <!-- HU 3.0 y HU 4.0 (las implementa tu compañero ME): si él ya agregó estos destinos, deja UNO solo por id -->
+    <fragment
+        android:id="@+id/nuevaCitaFragment"
+        android:name="com.example.dogappv20.navigation.NuevaCitaFragment"
+        android:label="Nueva Cita" />
+
+    <fragment
+        android:id="@+id/detalleCitaFragment"
+        android:name="com.example.dogappv20.navigation.DetalleCitaFragment"
+        android:label="Detalle de la Cita" />
+
+    <!-- HU 5.0: Editar Cita. Desde el Detalle: navigate(R.id.action_global_editarCita, bundleOf(ARG_CITA to cita)) -->
+    <fragment
+        android:id="@+id/editarCitaFragment"
+        android:name="com.example.dogappv20.navigation.EditarCitaFragment"
+        android:label="Editar Cita" />
+
+    <action
+        android:id="@+id/action_global_editarCita"
+        app:destination="@id/editarCitaFragment" />
 </navigation>
