@@ -6,6 +6,7 @@ plugins {
     alias(libs.plugins.kotlin.compose)
 }
 
+val localAuth = providers.gradleProperty("localAuth").orNull == "true" || !file("google-services.json").isFile
 if (file("google-services.json").isFile) {
     apply(plugin = "com.google.gms.google-services")
 }
@@ -28,7 +29,7 @@ android {
 
     buildTypes {
         debug {
-            buildConfigField("boolean", "LOCAL_AUTH", (!file("google-services.json").isFile).toString())
+            buildConfigField("boolean", "LOCAL_AUTH", localAuth.toString())
         }
         release {
             buildConfigField("boolean", "LOCAL_AUTH", "false")

@@ -30,7 +30,7 @@ object AppModule {
             .setApiKey("demo-dogapp-local-only")
             .build()
         val app = FirebaseApp.initializeApp(context, options, "local-auth")
-        return FirebaseAuth.getInstance(app).apply { useEmulator("10.0.2.2", 9099) }
+        return FirebaseAuth.getInstance(app).apply { useEmulator("127.0.0.1", 9099) }
     }
 
     @Provides

@@ -34,6 +34,10 @@ class LoginViewModel @Inject constructor(private val repository: AuthRepository)
         mutableState.update { it.copy(password = value.filter { char -> char in '0'..'9' }.take(6), error = null) }
     }
 
+    fun consumeError() {
+        mutableState.update { it.copy(error = null) }
+    }
+
     fun submit(register: Boolean) {
         val input = state.value
         if (!input.enabled) return
