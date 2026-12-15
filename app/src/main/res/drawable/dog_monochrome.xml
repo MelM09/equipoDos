@@ -1,0 +1,10 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="160" android:viewportHeight="160">
+    <group android:pivotX="80" android:pivotY="80" android:scaleX="0.62" android:scaleY="0.62">
+        <path android:fillColor="#FFFFFFFF" android:fillType="evenOdd"
+            android:pathData="M80,21 C42,21 30,46 30,85 C30,112 49,126 80,126 C111,126 130,112 130,85 C130,46 118,21 80,21Z M56,60 a6,8 0,1 0,0.01,0Z M104,60 a6,8 0,1 0,0.01,0Z M68,86 C68,79 92,79 92,86 Q92,92 80,97 Q68,92 68,86Z M60,99 Q70,108 80,98 Q90,108 100,99 Q98,111 90,110 C90,127 70,127 70,110 Q62,111 60,99Z"/>
+        <path android:fillColor="#FFFFFFFF"
+            android:pathData="M43,27 Q30,20 19,43 Q-3,100 25,94 Q22,50 43,27Z M117,27 Q130,20 141,43 Q163,100 135,94 Q138,50 117,27Z M48,124 Q80,139 112,124 L110,134 Q80,148 50,134Z"/>
+    </group>
+</vector>
