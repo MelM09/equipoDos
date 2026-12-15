@@ -1,50 +1,44 @@
 package com.example.dogappv20
 
 import android.os.Bundle
+import android.os.SystemClock
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
+import com.example.dogappv20.ui.login.LoginScreen
+import com.example.dogappv20.ui.splash.SplashScreen
 import com.example.dogappv20.ui.theme.DogAppV20Theme
-
 import dagger.hilt.android.AndroidEntryPoint
+import kotlinx.coroutines.delay
+
+private const val SPLASH_DURATION_MS = 5_000L
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        val bars = SystemBarStyle.dark(android.graphics.Color.TRANSPARENT)
+        enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
         setContent {
             DogAppV20Theme {
-                Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = "Android",
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                var finished by rememberSaveable { mutableStateOf(false) }
+                if (finished) {
+                    LoginScreen()
+                } else {
+                    SplashScreen()
+                    var deadline by rememberSaveable { mutableLongStateOf(0L) }
+                    LaunchedEffect(Unit) {
+                        if (deadline == 0L) {
+                            withFrameNanos { deadline = SystemClock.elapsedRealtime() + SPLASH_DURATION_MS }
+                        }
+                        delay(deadline - SystemClock.elapsedRealtime())
+                        finished = true
+                    }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    DogAppV20Theme {
-        Greeting("Android")
     }
 }

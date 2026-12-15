@@ -1,0 +1,15 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="156dp" android:height="156dp"
+    android:viewportWidth="160" android:viewportHeight="160">
+    <!-- Collar and tag -->
+    <path android:fillColor="#FF696C" android:pathData="M45,106 Q80,117 115,106 L111,130 Q80,142 49,130 Z"/>
+    <path android:fillColor="#FFD16B" android:pathData="M80,127 a10,10 0,1 0,0.01,0Z"/>
+    <!-- Ears -->
+    <path android:fillColor="#C97942" android:pathData="M59,32 Q36,12 22,38 C12,55 2,92 19,96 Q35,101 48,72Z M101,32 Q124,12 138,38 C148,55 158,92 141,96 Q125,101 112,72Z"/>
+    <path android:fillColor="#FFBD70" android:pathData="M80,21 C42,21 30,46 30,85 C30,112 49,126 80,126 C111,126 130,112 130,85 C130,46 118,21 80,21Z"/>
+    <path android:fillColor="#FFF4DB" android:pathData="M72,22 Q80,20 88,22 C84,45 85,72 101,80 C137,101 107,127 80,127 C53,127 23,101 59,80 C75,72 76,45 72,22Z"/>
+    <path android:fillColor="#18243C" android:pathData="M56,60 a6,8 0,1 0,0.01,0Z M104,60 a6,8 0,1 0,0.01,0Z M68,86 C68,79 92,79 92,86 Q92,92 80,97 Q68,92 68,86Z"/>
+    <path android:fillColor="#FFFFFF" android:pathData="M54,63 a2,2 0,1 0,0.01,0Z M102,63 a2,2 0,1 0,0.01,0Z"/>
+    <path android:fillColor="#FF7883" android:pathData="M70,106 Q80,103 90,106 L90,114 C90,129 70,129 70,114Z"/>
+    <path android:strokeColor="#18243C" android:strokeWidth="4" android:strokeLineCap="round" android:pathData="M80,95 L80,101 M62,100 Q68,112 80,101 Q92,112 98,100"/>
+</vector>
