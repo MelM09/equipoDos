@@ -15,6 +15,7 @@ data class LoginState(
     val email: String = "",
     val password: String = "",
     val loading: Boolean = false,
+    val registering: Boolean = false,
     val authenticated: Boolean = false,
     val error: String? = null
 ) {
@@ -41,7 +42,7 @@ class LoginViewModel @Inject constructor(private val repository: AuthRepository)
     fun submit(register: Boolean) {
         val input = state.value
         if (!input.enabled) return
-        mutableState.update { it.copy(loading = true, error = null) }
+        mutableState.update { it.copy(loading = true, registering = register, error = null) }
         viewModelScope.launch {
             try {
                 if (register) repository.register(input.email.trim(), input.password)
@@ -51,7 +52,7 @@ class LoginViewModel @Inject constructor(private val repository: AuthRepository)
                 throw e
             } catch (e: Exception) {
                 val message = if (register) "Error en el registro" else "Login incorrecto"
-                mutableState.update { it.copy(loading = false, error = message) }
+                mutableState.update { it.copy(loading = false, registering = false, error = message) }
             }
         }
     }

@@ -96,7 +96,7 @@ fun LoginScreen(
                     enabled = !state.loading, label = { Text("Password") }, singleLine = true,
                     visualTransformation = PasswordVisualTransformation(),
                     keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.NumberPassword, imeAction = ImeAction.Done),
-                    keyboardActions = KeyboardActions(onDone = { if (state.enabled) send(false) }),
+                    keyboardActions = KeyboardActions(onDone = { focus.clearFocus() }),
                     colors = colors
                 )
                 Spacer(Modifier.height(52.dp))
@@ -108,12 +108,24 @@ fun LoginScreen(
                         disabledContainerColor = Color(0xFFFF8946), disabledContentColor = Color(0xFF88411E)
                     )
                 ) {
-                    if (state.loading) CircularProgressIndicator(Modifier.size(22.dp), Color.White)
+                    if (state.loading && !state.registering) CircularProgressIndicator(Modifier.size(22.dp), Color.White)
                     else Text("Login", fontWeight = FontWeight.Bold, fontSize = 16.sp)
                 }
                 Spacer(Modifier.height(24.dp))
-                TextButton(onClick = { send(true) }, enabled = state.enabled) {
-                    Text("Regístrate", color = Color.White, fontSize = 21.sp)
+                TextButton(
+                    onClick = { send(true) },
+                    enabled = state.enabled,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.textButtonColors(
+                        contentColor = Color.White,
+                        disabledContentColor = Color.White.copy(alpha = 0.62f)
+                    )
+                ) {
+                    if (state.registering) {
+                        CircularProgressIndicator(Modifier.size(20.dp), Color.White, strokeWidth = 2.dp)
+                        Spacer(Modifier.width(12.dp))
+                    }
+                    Text(if (state.registering) "Creando cuenta…" else "Regístrate", fontSize = 21.sp)
                 }
                 Spacer(Modifier.height(32.dp))
             }
