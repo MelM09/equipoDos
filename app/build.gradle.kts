@@ -27,7 +27,11 @@ android {
     }
 
     buildTypes {
+        debug {
+            buildConfigField("boolean", "LOCAL_AUTH", (!file("google-services.json").isFile).toString())
+        }
         release {
+            buildConfigField("boolean", "LOCAL_AUTH", "false")
             optimization {
                 enable = true
                 packageScope = setOf("androidx.**", "kotlin.**", "kotlinx.**")
@@ -40,6 +44,7 @@ android {
     }
     buildFeatures {
         compose = true
+        buildConfig = true
     }
 }
 
@@ -53,9 +58,11 @@ dependencies {
     implementation(libs.viewmodel.compose)
     implementation(libs.lifecycle.compose)
     testImplementation(libs.mockito)
+    testImplementation("org.jetbrains.kotlinx:kotlinx-coroutines-test:1.10.2")
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
+    implementation("androidx.compose.ui:ui-text-google-fonts")
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)
     implementation(libs.androidx.compose.ui.tooling.preview)

@@ -1,6 +1,11 @@
 package com.example.dogappv20.di
 
+import android.content.Context
+import com.example.dogappv20.BuildConfig
 import com.example.dogappv20.data.DogApi
+import com.google.firebase.FirebaseApp
+import com.google.firebase.FirebaseOptions
+import dagger.hilt.android.qualifiers.ApplicationContext
 import com.google.firebase.auth.FirebaseAuth
 import dagger.Module
 import dagger.Provides
@@ -15,7 +20,18 @@ import retrofit2.converter.gson.GsonConverterFactory
 object AppModule {
     @Provides
     @Singleton
-    fun auth(): FirebaseAuth = FirebaseAuth.getInstance()
+    fun auth(@ApplicationContext context: Context): FirebaseAuth {
+        if (!BuildConfig.LOCAL_AUTH) return FirebaseAuth.getInstance()
+
+        // A demo project cannot access production Firebase resources.
+        val options = FirebaseOptions.Builder()
+            .setProjectId("demo-dogapp")
+            .setApplicationId("1:1234567890:android:1234567890abcdef")
+            .setApiKey("demo-dogapp-local-only")
+            .build()
+        val app = FirebaseApp.initializeApp(context, options, "local-auth")
+        return FirebaseAuth.getInstance(app).apply { useEmulator("10.0.2.2", 9099) }
+    }
 
     @Provides
     @Singleton
