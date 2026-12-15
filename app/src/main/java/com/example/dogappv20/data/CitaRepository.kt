@@ -53,6 +53,12 @@ class CitaRepository @Inject constructor(private val firestore: Lazy<FirebaseFir
             .await()
     }
 
+    /** HU 4.0 criterio 6: lee una sola cita de Firestore (null si ya no existe). */
+    suspend fun getCita(id: String): Cita? {
+        val doc = firestore.get().collection(COLECCION_CITAS).document(id).get().await()
+        return if (doc.exists()) doc.toCita() else null
+    }
+
     /** HU 4.0: elimina la cita. */
     suspend fun deleteCita(id: String) {
         firestore.get().collection(COLECCION_CITAS).document(id).delete().await()
