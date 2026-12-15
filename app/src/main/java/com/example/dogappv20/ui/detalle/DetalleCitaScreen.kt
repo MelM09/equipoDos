@@ -35,7 +35,7 @@ import com.example.dogappv20.ui.theme.DogAppV20Theme
 
 private val DarkGray = Color(0xFF22282F)
 private val Pink = Color(0xFFF05861)
-private val Blue = Color(0xFF2979FF)
+private val DarkBlue = Color(0xFF10223E)
 private val GrayText = Color(0xFF5F6368)
 
 private val ImageCardSize = 220.dp
@@ -166,7 +166,7 @@ fun DetalleCitaScreen(
         // Criterio 5: botón flotante azul con ícono de editar, abajo a la derecha
         FloatingActionButton(
             onClick = { if (!state.busy) onEdit() },
-            containerColor = Blue,
+            containerColor = DarkBlue,
             contentColor = Color.White,
             modifier = Modifier.align(Alignment.BottomEnd).navigationBarsPadding().padding(24.dp)
         ) {
